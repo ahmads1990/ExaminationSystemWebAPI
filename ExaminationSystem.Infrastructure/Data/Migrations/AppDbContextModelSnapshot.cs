@@ -17,6 +17,7 @@ namespace ExaminationSystem.Infrastructure.Data.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
+                .HasDefaultSchema("exams")
                 .HasAnnotation("ProductVersion", "8.0.13")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
@@ -76,7 +77,7 @@ namespace ExaminationSystem.Infrastructure.Data.Migrations
 
                     b.HasKey("ID");
 
-                    b.ToTable("AppUsers");
+                    b.ToTable("AppUsers", "exams");
                 });
 
             modelBuilder.Entity("ExaminationSystem.Domain.Entities.Choice", b =>
@@ -119,7 +120,7 @@ namespace ExaminationSystem.Infrastructure.Data.Migrations
 
                     b.HasIndex("QuestionId");
 
-                    b.ToTable("Choices");
+                    b.ToTable("Choices", "exams");
                 });
 
             modelBuilder.Entity("ExaminationSystem.Domain.Entities.Course", b =>
@@ -173,7 +174,7 @@ namespace ExaminationSystem.Infrastructure.Data.Migrations
 
                     b.HasIndex("InstructorID");
 
-                    b.ToTable("Courses");
+                    b.ToTable("Courses", "exams");
                 });
 
             modelBuilder.Entity("ExaminationSystem.Domain.Entities.Exam", b =>
@@ -241,7 +242,7 @@ namespace ExaminationSystem.Infrastructure.Data.Migrations
 
                     b.HasIndex("CourseID");
 
-                    b.ToTable("Exams");
+                    b.ToTable("Exams", "exams");
                 });
 
             modelBuilder.Entity("ExaminationSystem.Domain.Entities.ExamAttempt", b =>
@@ -294,7 +295,7 @@ namespace ExaminationSystem.Infrastructure.Data.Migrations
 
                     b.HasIndex("StudentId");
 
-                    b.ToTable("ExamAttempts");
+                    b.ToTable("ExamAttempts", "exams");
                 });
 
             modelBuilder.Entity("ExaminationSystem.Domain.Entities.ExamQuestion", b =>
@@ -335,7 +336,7 @@ namespace ExaminationSystem.Infrastructure.Data.Migrations
 
                     b.HasIndex("QuestionId");
 
-                    b.ToTable("ExamQuestions");
+                    b.ToTable("ExamQuestions", "exams");
                 });
 
             modelBuilder.Entity("ExaminationSystem.Domain.Entities.Instructor", b =>
@@ -375,7 +376,7 @@ namespace ExaminationSystem.Infrastructure.Data.Migrations
 
                     b.HasKey("ID");
 
-                    b.ToTable("Instructors");
+                    b.ToTable("Instructors", "exams");
                 });
 
             modelBuilder.Entity("ExaminationSystem.Domain.Entities.Question", b =>
@@ -416,7 +417,7 @@ namespace ExaminationSystem.Infrastructure.Data.Migrations
 
                     b.HasKey("ID");
 
-                    b.ToTable("Questions");
+                    b.ToTable("Questions", "exams");
                 });
 
             modelBuilder.Entity("ExaminationSystem.Domain.Entities.RefreshToken", b =>
@@ -462,7 +463,7 @@ namespace ExaminationSystem.Infrastructure.Data.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("RefreshTokens");
+                    b.ToTable("RefreshTokens", "exams");
                 });
 
             modelBuilder.Entity("ExaminationSystem.Domain.Entities.Student", b =>
@@ -498,7 +499,7 @@ namespace ExaminationSystem.Infrastructure.Data.Migrations
 
                     b.HasKey("ID");
 
-                    b.ToTable("Students");
+                    b.ToTable("Students", "exams");
                 });
 
             modelBuilder.Entity("ExaminationSystem.Domain.Entities.StudentCourses", b =>
@@ -545,7 +546,7 @@ namespace ExaminationSystem.Infrastructure.Data.Migrations
 
                     b.HasIndex("StudentID");
 
-                    b.ToTable("StudentCourses");
+                    b.ToTable("StudentCourses", "exams");
                 });
 
             modelBuilder.Entity("ExaminationSystem.Domain.Entities.StudentExamsAnswers", b =>
@@ -596,7 +597,7 @@ namespace ExaminationSystem.Infrastructure.Data.Migrations
 
                     b.HasIndex("StudentID");
 
-                    b.ToTable("StudentExamsAnswers");
+                    b.ToTable("StudentExamsAnswers", "exams");
                 });
 
             modelBuilder.Entity("ExaminationSystem.Domain.Entities.Tenant", b =>
@@ -619,7 +620,7 @@ namespace ExaminationSystem.Infrastructure.Data.Migrations
 
                     b.HasKey("ID");
 
-                    b.ToTable("Tenants");
+                    b.ToTable("Tenants", "exams");
                 });
 
             modelBuilder.Entity("ExaminationSystem.Domain.Entities.TenantDomain", b =>
@@ -648,7 +649,7 @@ namespace ExaminationSystem.Infrastructure.Data.Migrations
 
                     b.HasIndex("TenantId");
 
-                    b.ToTable("TenantDomains");
+                    b.ToTable("TenantDomains", "exams");
                 });
 
             modelBuilder.Entity("ExaminationSystem.Domain.Entities.Choice", b =>

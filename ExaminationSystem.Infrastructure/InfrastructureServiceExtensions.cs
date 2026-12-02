@@ -101,7 +101,8 @@ public static class InfrastructureServiceExtensions
         services.AddDbContext<AppDbContext>(options =>
         {
             options
-                .UseSqlServer(connectionString)
+                .UseSqlServer(connectionString, sqlOptions =>
+                    sqlOptions.MigrationsHistoryTable("__EFMigrationsHistory", AppDbContext.Schema))
                 .UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking)
                 .LogTo(log => Debug.WriteLine(log), LogLevel.Information);
 
@@ -155,7 +156,10 @@ public static class InfrastructureServiceExtensions
             .SetDataCompatibilityLevel(CompatibilityLevel.Version_180)
             .UseSimpleAssemblyNameTypeSerializer()
             .UseRecommendedSerializerSettings()
-            .UseSqlServerStorage(connectionString));
+            .UseSqlServerStorage(connectionString, new Hangfire.SqlServer.SqlServerStorageOptions
+            {
+                SchemaName = "exams_hangfire"
+            }));
 
         services.AddHangfireServer();
         services.RegisterJobs();

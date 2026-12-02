@@ -7,6 +7,8 @@ namespace ExaminationSystem.Infrastructure.Data;
 
 public class AppDbContext : DbContext
 {
+    public const string Schema = "exams";
+
     #region Services
 
     private readonly ICurrentUserService _currentUserService;
@@ -66,6 +68,7 @@ public class AppDbContext : DbContext
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+        modelBuilder.HasDefaultSchema(Schema);
 
         // Apply global tenant query filter to all BaseModel entities
         foreach (var entityType in modelBuilder.Model.GetEntityTypes())
